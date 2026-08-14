@@ -35,9 +35,6 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
       return;
     }
 
-    debugPrint("Sugerencia: $suggestion");
-    debugPrint("Imagen: ${_image?.path}");
-
     CustomDialog.show(
       context,
       title: "¡Gracias!",

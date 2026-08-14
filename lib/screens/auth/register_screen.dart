@@ -1,5 +1,7 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:golf_location/constants/app_colors.dart';
+import 'package:golf_location/constants/terms_text.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -15,6 +17,42 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController passwordController = TextEditingController();
   bool acceptTerms = false;
   bool showPassword = false;
+
+  late final TapGestureRecognizer _termsTapRecognizer = TapGestureRecognizer()
+    ..onTap = _openTermsModal;
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    _termsTapRecognizer.dispose();
+    super.dispose();
+  }
+
+  void _openTermsModal() {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text('Términos y condiciones', style: GoogleFonts.poppins()),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Text(
+              kTermsAndConditionsText,
+              style: GoogleFonts.poppins(),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Cerrar', style: GoogleFonts.poppins()),
+          ),
+        ],
+      ),
+    );
+  }
 
   void _showTermsDialog() {
     showDialog(
@@ -141,11 +179,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         activeColor: AppColors.thirdGreen ,
                       ),
                       Expanded(
-                        child: Text(
-                          "Acepto términos y condiciones",
-                          style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontSize: size.width * 0.04,
+                        child: Text.rich(
+                          TextSpan(
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: size.width * 0.04,
+                            ),
+                            children: [
+                              const TextSpan(text: 'Acepto '),
+                              TextSpan(
+                                text: 'términos y condiciones',
+                                style: const TextStyle(
+                                  color: AppColors.thirdGreen,
+                                  decoration: TextDecoration.underline,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                recognizer: _termsTapRecognizer,
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -162,7 +213,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return;
                         }
                         // Aquí iría la lógica de registro
-                        Navigator.pushReplacementNamed(context, '/welcome');
+                        Navigator.pushReplacementNamed(context, '/home');
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.black,

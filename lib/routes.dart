@@ -8,6 +8,8 @@ import 'screens/map_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/auth/welcomeScreen.dart';
 import 'screens/reserve/my_reserve_screen.dart';
+import 'screens/reserve/flow/reserva_flow_screen.dart';
+import 'screens/reserve/flow/reserva_flow_steps.dart';
 
 final Map<String, WidgetBuilder> appRoutes = {
   '/login': (context) => LoginScreen(),
@@ -18,5 +20,6 @@ final Map<String, WidgetBuilder> appRoutes = {
   '/map': (context) => MapScreen(),
   '/profile': (context) => ProfileScreen(),
   '/reserve': (context) => MyReserveScreen(),
-  '/register': (context) => RegisterScreen(), 
+  '/register': (context) => RegisterScreen(),
+  '/reserva/nueva': (context) => ReservaFlowScreen(stepBuilders: reservaStepBuilders),
 };

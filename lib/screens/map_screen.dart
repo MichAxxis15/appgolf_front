@@ -141,12 +141,12 @@ class _MapScreenState extends State<MapScreen> {
             points: points,
             strokeColor: Colors.green,
             strokeWidth: 3,
-            fillColor: Colors.green.(0.20),
+            fillColor: Colors.green.withOpacity(0.20),
           ),
         );
       });
     } catch (e) {
-      print("Error cargando polígono: $e");
+      debugPrint("Error cargando polígono: $e");
     }
   }
 

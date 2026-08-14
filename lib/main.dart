@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'routes.dart';
 import './widgets/splash_screen.dart';
+import './utils/route_observer.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,6 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Golf App',
+      navigatorObservers: [routeObserver],
       initialRoute: '/splash',
       routes: {
         '/splash': (context) => SplashScreen(),
